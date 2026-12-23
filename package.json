@@ -1,0 +1,41 @@
+{
+  "name": "@0hex01/ssh-terminal9-plugin",
+  "version": "1.8.0",
+  "description": "PuTTY-style multi-protocol terminal plugin for Terminal9: the PuTTY 0.83 config box driving real ssh, telnet, socat and nc backends <https://terminal9.neocities.org/ssh.html>",
+  "bin": {
+    "sshterm": "./sshterm",
+    "ssh-terminal": "./ssh-terminal-app"
+  },
+  "files": [
+    "ssh-terminal9.bash",
+    "ssh-terminal.so",
+    "ssh-terminal-app",
+    "sshterm",
+    "sessions",
+    "test-server.py",
+    "ssh.html",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0hex01/ssh-terminal9-plugin-1.5.git"
+  },
+  "keywords": [
+    "terminal9",
+    "ssh",
+    "telnet",
+    "putty",
+    "terminal",
+    "plugin"
+  ],
+  "author": "0hex01 (Michael McClure)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/0hex01/ssh-terminal9-plugin-1.5/issues"
+  },
+  "homepage": "https://terminal9.neocities.org/ssh.html"
+}

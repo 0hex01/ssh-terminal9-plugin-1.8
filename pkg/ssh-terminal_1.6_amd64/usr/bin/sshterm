@@ -1,0 +1,14 @@
+#!/bin/sh
+# sshterm — open the terminal9-SSH plugin window when the Terminal9 plugin
+# is installed; otherwise run the standalone ssh-terminal app.
+set -u
+plugin_dir=${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugins
+if [ -f "$plugin_dir/ssh-terminal.so" ] && command -v terminal9 >/dev/null 2>&1; then
+    exec /bin/bash -c 'source "$1" || exit 1; shift; sshterm "$@"' sshterm \
+        "$plugin_dir/ssh-terminal9.bash" "$@"
+elif command -v ssh-terminal >/dev/null 2>&1; then
+    exec ssh-terminal "$@"
+else
+    echo "sshterm: neither the Terminal9 plugin nor ssh-terminal is installed." >&2
+    exit 127
+fi

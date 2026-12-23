@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>terminal9-SSH — a PuTTY-style terminal for Terminal9</title>
+<meta name="description" content="A PuTTY-style multi-protocol terminal plugin for Terminal9: the PuTTY 0.83 config box driving real ssh, telnet, socat and nc backends.">
+<style>
+  :root {
+    --putty-green: #006e2e;
+    --putty-green-dark: #004c1f;
+    --putty-green-pale: #e6f4ea;
+    --putty-ink: #1a1a1a;
+    --putty-term: #0a0f0a;
+    --putty-term-text: #57d957;
+    --rule: #cde3d3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--putty-ink);
+    background: #fff;
+  }
+  .page { max-width: 58em; margin: 0 auto; padding: 0 1.25em; }
+
+  header.site {
+    background: var(--putty-green);
+    border-bottom: 4px solid var(--putty-green-dark);
+    color: #fff;
+  }
+  header.site .page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding-top: .9em;
+    padding-bottom: .9em;
+  }
+  .brand { display: flex; align-items: center; gap: .6em; }
+  .brand .monitor {
+    width: 34px; height: 30px;
+    border: 3px solid #fff;
+    border-radius: 3px;
+    position: relative;
+    flex: none;
+  }
+  .brand .monitor::after {
+    content: "";
+    position: absolute; left: 50%; bottom: -9px;
+    width: 18px; height: 3px;
+    margin-left: -9px;
+    background: #fff;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.55em;
+    font-weight: bold;
+    letter-spacing: .02em;
+  }
+  .brand .tag {
+    display: block;
+    font-size: .68em;
+    font-weight: normal;
+    color: #bfe8cc;
+  }
+  header.site nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1.1em;
+    font-size: .9em;
+    border-bottom: 1px solid transparent;
+  }
+  header.site nav a:hover { border-bottom-color: #fff; }
+
+  h2 {
+    color: var(--putty-green-dark);
+    font-size: 1.15em;
+    background: var(--putty-green-pale);
+    border-left: 6px solid var(--putty-green);
+    padding: .35em .6em;
+    margin: 2em 0 .8em;
+  }
+  h3 { color: var(--putty-green-dark); font-size: 1em; margin: 1.4em 0 .4em; }
+  a { color: var(--putty-green); }
+  code, pre {
+    font-family: "Courier New", Courier, monospace;
+    background: var(--putty-green-pale);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  code { padding: .05em .3em; }
+  pre {
+    padding: .7em .9em;
+    overflow-x: auto;
+    font-size: .9em;
+  }
+  table.dl {
+    border-collapse: collapse;
+    width: 100%;
+    margin: .8em 0;
+  }
+  table.dl th, table.dl td {
+    border: 1px solid var(--rule);
+    padding: .45em .7em;
+    text-align: left;
+    font-size: .92em;
+  }
+  table.dl th { background: var(--putty-green-pale); }
+
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.2em 0;
+    border: 1px solid #888;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  }
+  footer {
+    margin-top: 3em;
+    border-top: 1px solid var(--rule);
+    padding: 1em 0 2.5em;
+    font-size: .82em;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="page">
+    <div class="brand">
+      <span class="monitor" aria-hidden="true"></span>
+      <h1>terminal9-SSH
+        <span class="tag">a PuTTY-style terminal for Terminal9</span>
+      </h1>
+    </div>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#download">Download</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+<h2 id="about">About</h2>
+<p>
+  <strong>terminal9-SSH</strong> is a PuTTY-style multi-protocol terminal for
+  Terminal9, shipped as a native plugin (<code>ssh-terminal.so</code>) and a
+  standalone app (<code>ssh-terminal-app</code>) from one source. Its session
+  configuration mirrors the <strong>PuTTY 0.83</strong> config box — category
+  tree on the left, option pages on the right — inside a collapsible
+  "Session configuration" pane above the terminal notebook.
+</p>
+
+<img class="shot" src="https://terminal9.neocities.org/ssh_plugin_screenshot.png"
+     alt="terminal9-SSH plugin window: terminal control pane on top, PuTTY-style session configuration and terminal tabs below">
+
+<h2 id="features">Features</h2>
+<ul>
+  <li><strong>PuTTY 0.83 config box.</strong> The full category tree —
+    Session, Terminal, Window, Connection, SSH (Kex, Host keys, Cipher,
+    Auth, TTY, Tunnels, Bugs), Serial, SUPDUP — every field persists.</li>
+  <li><strong>Real backends, not reimplementation.</strong> Each PuTTY
+    option delegates to the equivalent real tool: <code>ssh -o …</code>,
+    <code>telnet</code>, <code>socat</code> (serial), <code>nc</code>
+    (proxy), <code>tee</code> (session logging).</li>
+  <li><strong>Saved sessions.</strong> <code>key=value</code> files under
+    <code>plugin-data/ssh-terminal/sessions/</code> — tunnels, env vars,
+    host keys, serial config, colours all persist.</li>
+  <li><strong>Private sessions.</strong> <code>sshterm private …</code>
+    disables persistence entirely.</li>
+  <li><strong>Terminal9 integration.</strong> <code>sshterm</code> launcher,
+    <code>ssh</code> pane command, <code>9help</code> section listing every
+    option, bundled demo server (<code>test-server.py</code>).</li>
+</ul>
+
+<h2 id="install">Install</h2>
+<h3>Terminal9 plugin</h3>
+<p>Inside any Terminal9 pane, run <code>plugin</code> with the path to the
+  loader:</p>
+<pre>sudo -k &amp;&amp; plugin path/to/ssh-terminal9.bash</pre>
+<p>Then run the plugin with the <code>sshterm</code> command:</p>
+<pre>sshterm [private] [[user@]host[:port]]</pre>
+
+<h3>Standalone</h3>
+<pre>make
+./ssh-terminal-app
+./ssh-terminal-app user@example.com:2222    # auto-connect
+./ssh-terminal-app private user@example.com</pre>
+
+<h3>npm package</h3>
+<pre>npm i @0hex01/ssh-terminal9-plugin</pre>
+<p>The package carries the loader, the native module, the standalone binary,
+  the bundled saved sessions, and the <code>sshterm</code> launcher — install
+  globally to put <code>sshterm</code> and <code>ssh-terminal</code> on your
+  PATH:</p>
+<pre>npm i -g @0hex01/ssh-terminal9-plugin</pre>
+
+<h2 id="download">Download</h2>
+<table class="dl">
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>ssh-terminal9.bash</code></td>
+      <td>Terminal9 plugin loader — install with <code>plugin</code></td></tr>
+  <tr><td><code>ssh-terminal.so</code></td>
+      <td>Native plugin module (built by the loader or Makefile)</td></tr>
+  <tr><td><code>ssh-terminal-app</code></td>
+      <td>Standalone app — same code, no Terminal9 needed</td></tr>
+  <tr><td><code>test-server.py</code></td>
+      <td>Bundled demo server for trying sessions locally</td></tr>
+</table>
+
+<h2 id="credits">Credits</h2>
+<p>
+  Plugin created by <strong>0hex01 (Michael McClure)</strong>.<br>
+  The session UI mirrors the configuration box from PuTTY, which is written
+  and maintained by
+  <a href="https://www.chiark.greenend.org.uk/~sgtatham/">Simon Tatham</a>.
+</p>
+
+<footer>
+  <div class="page" style="padding:0">
+    <p>terminal9-SSH 1.8 — a PuTTY-style terminal for
+      <a href="https://terminal9.neocities.org">Terminal9</a>, released under
+      the <a href="LICENSE.md">MIT License</a>.</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
