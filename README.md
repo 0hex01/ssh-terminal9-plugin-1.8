@@ -149,7 +149,7 @@ Bundled saved sessions (`ssh open` lists them):
 
 ## Install
 
-On Kodachi and Debian 13, Terminal9 3.1 asks for sudo authentication during installation and on each launch. Run the same `plugin` command again to repair missing files.
+On Kodachi and Debian 13, Terminal9 3.1 and later ask for sudo authentication during installation and on each launch. Run the same `plugin` command again to repair missing files.
 
 **Terminal9 plugin** — inside any Terminal9 pane, run `plugin` with the
 path to `ssh-terminal9.bash`:
