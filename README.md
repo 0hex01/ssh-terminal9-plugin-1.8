@@ -155,7 +155,7 @@ On Kodachi and Debian 13, Terminal9 3.1 asks for sudo authentication during inst
 path to `ssh-terminal9.bash`:
 
 ```sh
-sudo -k && plugin ~/CascadeProjects/terminal9-kodachi/ssh-terminal9-plugin-1.8/ssh-terminal9.bash
+sudo -k && plugin ssh-terminal9-plugin-1.8/ssh-terminal9.bash
 ```
 
 That copies the loader to persistent user storage, builds and installs
